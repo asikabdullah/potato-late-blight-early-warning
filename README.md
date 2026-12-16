@@ -33,6 +33,20 @@ Powered by **10 Rabi seasons (2015–16 to 2024–25)** of hourly **ERA5** reana
 2. **Modern Hutton Criteria (2017):** 2 consecutive days with daily $T_{\min} \ge 10^\circ\text{C}$ and $\ge 6$ hours of $\text{RH} \ge 90\%$.
 3. **Wallin Disease Severity Values (DSV, 0–4) & BLITECAST Trigger:** Daily severity accumulation based on humid duration ($\text{RH} \ge 90\%$) and mean temperature during humid hours; triggers the first protective spray alert at **Cumulative DSV = 18**.
 
+## Data Sources & Study Locations
+
+| Component | Source | Variables & Resolution |
+| :--- | :--- | :--- |
+| **Historical Weather (2015–2025)** | [ECMWF ERA5 Reanalysis](https://cds.climate.copernicus.eu/) via [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) | Hourly 2m temperature (`temperature_2m`), relative humidity (`relative_humidity_2m`), dew point (`dew_point_2m`), and precipitation (`precipitation`), Nov 1 – Mar 15 (`Asia/Dhaka` timezone), `129,888` rows total |
+| **Live 7-Day Forecast** | [Open-Meteo Weather Forecast API](https://open-meteo.com/en/docs) | Real-time hourly temperature, relative humidity, dew point, and precipitation for the next 7 days |
+| **District Coordinates** | Munshiganj (`23.54°N, 90.53°E`), Bogura (`24.85°N, 89.38°E`), Rangpur (`25.74°N, 89.28°E`), Dinajpur (`25.62°N, 88.64°E`) | Major Rabi potato-producing belt of Bangladesh |
+
+## Scientific References
+- **Smith, L. P. (1956).** Potato blight forecasting by 90 per cent humidity criteria. *Plant Pathology*, 5(3), 83–87.
+- **Wallin, J. R. (1962).** Summary of recent progress in predicting late blight epidemics in United States and Canada. *American Potato Journal*, 39(8), 306–312.
+- **Krause, R. A., Massie, L. B., & Hyre, R. A. (1975).** BLITECAST: A computerized forecast of potato late blight. *Plant Disease Reporter*, 59(2), 95–98.
+- **Hutton Criteria (2017).** James Hutton Institute / AHDB updated late blight risk threshold (6h RH ≥ 90% and $T_{\min} \ge 10^\circ\text{C}$ over 2 consecutive days).
+
 ## Limitations
 - ERA5 reanalysis represents grid-cell weather rather than exact canopy-level leaf wetness microclimate.
 - Weather-driven risk indices indicate *environmental favourability*, not confirmed field outbreaks; validation against DAE/BARI field surveillance logs is the logical next step.
