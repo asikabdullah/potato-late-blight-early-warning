@@ -1,5 +1,9 @@
 # 🥔 Bangladesh Potato Late Blight (*Phytophthora infestans*) Early Warning System
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://potato-blight-warning-bd.streamlit.app/)
+
+🔗 **Live Early Warning Dashboard:** **[https://potato-blight-warning-bd.streamlit.app](https://potato-blight-warning-bd.streamlit.app)**
+
 An epidemiological weather-risk modeling and live 7-day early warning dashboard for **Potato Late Blight** across Bangladesh's top 4 potato-producing districts (**Munshiganj, Bogura, Rangpur, and Dinajpur**).
 
 Powered by **10 Rabi seasons (2015–16 to 2024–25)** of hourly **ERA5** reanalysis weather data (`129,888` hourly observations) and **live 7-day hourly forecasts** via the Open-Meteo API.

@@ -73,7 +73,7 @@ with tab1:
         if row["smith_days"] >= 1 or row["dsv_7day"] >= 10:
             return "High Alert"
         if row["hutton_days"] >= 1 or row["dsv_7day"] >= 4:
-            return "Moderate Watch"
+            return "Moderate"
         return "Low Risk"
 
     dist_summary["alert_status"] = dist_summary.apply(overall_alert, axis=1)
@@ -83,18 +83,20 @@ with tab1:
     cols = st.columns(4)
     for col, dist in zip(cols, ["Rangpur", "Dinajpur", "Bogura", "Munshiganj"]):
         row = dist_summary[dist_summary["district"] == dist].iloc[0]
-        badge = "🔴" if row["alert_status"] == "High Alert" else ("🟠" if row["alert_status"] == "Moderate Watch" else "🟢")
+        badge = "🔴" if row["alert_status"] == "High Alert" else ("🟠" if row["alert_status"] == "Moderate" else "🟢")
         col.metric(
             label=f"{badge} {dist}",
             value=row["alert_status"],
-            delta=f"7-Day DSV: {int(row['dsv_7day'])} | Max RH≥90%: {int(row['max_humid_hrs'])}h",
+            delta=f"DSV: {int(row['dsv_7day'])} | RH≥90%: {int(row['max_humid_hrs'])}h",
         )
 
     map_col, detail_col = st.columns([1.15, 1.0])
 
     with map_col:
-        color_map = {"High Alert": "#e53935", "Moderate Watch": "#fb8c00", "Low Risk": "#43a047"}
-        fig_map = px.scatter_mapbox(
+        color_map = {"High Alert": "#e53935", "Moderate": "#fb8c00", "Low Risk": "#43a047"}
+        scatter_fn = px.scatter_map if hasattr(px, "scatter_map") else px.scatter_mapbox
+        style_kw = {"map_style": "open-street-map"} if hasattr(px, "scatter_map") else {"mapbox_style": "open-street-map"}
+        fig_map = scatter_fn(
             dist_summary,
             lat="lat",
             lon="lon",
@@ -114,8 +116,8 @@ with tab1:
             },
             zoom=6.2,
             center={"lat": 24.75, "lon": 89.55},
-            mapbox_style="open-street-map",
             title="Live 7-Day District Risk Map (Major Potato Belt)",
+            **style_kw,
         )
         fig_map.update_layout(margin={"r": 0, "t": 40, "l": 0, "b": 0}, height=440)
         st.plotly_chart(fig_map, use_container_width=True)
@@ -163,7 +165,7 @@ with tab1:
             f"**{selected_dist} — High Late Blight Alert:** অনুকূল আর্দ্র ও শীতল আবহাওয়া পূর্বাভাস পাওয়া গেছে। "
             "সিস্টেমিক ছত্রাকনাশক (যেমন Cymoxanil + Mancozeb বা Dimethomorph + Mancozeb) স্প্রে করার প্রস্তুতি নিন এবং প্রতিদিন মাঠ পর্যবেক্ষণ করুন।"
         )
-    elif sel_row["alert_status"] == "Moderate Watch":
+    elif sel_row["alert_status"] == "Moderate":
         st.warning(
             f"**{selected_dist} — Moderate Watch:** কুয়াশা বা শিশিরের কারণে আর্দ্রতা বাড়ছে। "
             "প্রতিরোধমূলক স্প্রে (Mancozeb @ 2 g/L) ও নিয়মিত স্কাউটিং বজায় রাখুন।"
